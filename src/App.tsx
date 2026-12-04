@@ -55,9 +55,9 @@ const App = () => {
             <li>hostile：敵対モブ系</li>
             <li>music：音楽</li>
             <li>neutral：中立モブ系</li>
+            <li>none：属性なし</li>
             <li>player：プレイヤー系</li>
             <li>record：レコード系</li>
-            <li>true：属性なし？</li>
             <li>ui：UI、ボタン系</li>
             <li>weather：天候系</li>
           </ul>
@@ -117,16 +117,13 @@ const App = () => {
                 {s[0] === "record" && (
                   <FontAwesomeIcon icon={faRecordVinyl} className="mx-1"/>
                 )}
-                {s[0] === "true" && (
+                {s[0] === "none" && (
                   <FontAwesomeIcon icon={faBorderNone} className="mx-1"/>
                 )}
                 {s[0] === "ui" && (
                   <FontAwesomeIcon icon={faArrowPointer} className="mx-1"/>
                 )}
                 {s[0] === "weather" && (
-                  <FontAwesomeIcon icon={faCloudSun} className="mx-1"/>
-                )}
-                {s[0] === "none" && (
                   <FontAwesomeIcon icon={faCloudSun} className="mx-1"/>
                 )}
               </span>
