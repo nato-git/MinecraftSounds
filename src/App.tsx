@@ -4,13 +4,7 @@ import data from "./sounds.json";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMusic, faTag, faNoteSticky, faTriangleExclamation, faXmark, faSmog, faCube, faBottleDroplet, faSkull, faHeadphones, faDog, faUsers, faRecordVinyl, faBorderNone, faArrowPointer, faCloudSun } from "@fortawesome/free-solid-svg-icons";
 
-const dataType = data["sound_definitions"];
-const initialSoundList = Object.entries(dataType)
-  .map(([name, val], i) => {
-    const category = Object.entries(val)[0]?.[1] ?? "";
-    return [category, name, i] as const;
-  })
-  .sort();
+const initialSoundList = data.map((s) => [s.category, s.name, s.id]).sort();
 
 const App = () => {
   const [nowSelect, setNowSelect] = useState("0");
@@ -130,6 +124,9 @@ const App = () => {
                   <FontAwesomeIcon icon={faArrowPointer} className="mx-1"/>
                 )}
                 {s[0] === "weather" && (
+                  <FontAwesomeIcon icon={faCloudSun} className="mx-1"/>
+                )}
+                {s[0] === "none" && (
                   <FontAwesomeIcon icon={faCloudSun} className="mx-1"/>
                 )}
               </span>
